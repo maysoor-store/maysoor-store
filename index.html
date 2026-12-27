@@ -68,31 +68,29 @@ justify-content:space-between;
 gap:24px
 }
 
+/* الهوية النصية الموحدة */
 .brand{
 display:flex;
 align-items:center;
-gap:11px;
 font-weight:700;
 color:var(--green);
 font-size:25px
 }
 
-/* شعار ميسور بجانب الاسم */
-.brand-logo{
-width:42px;
-height:42px;
-object-fit:contain;
-border-radius:10px;
-display:block;
+.brand span{
+display:flex;
+flex-direction:column;
+line-height:1.2
 }
 
 .brand small{
-display:block;
 font-size:10px;
 letter-spacing:2px;
 color:var(--muted);
 font-weight:500;
-margin-top:-5px
+margin-top:3px;
+direction:ltr;
+text-align:right
 }
 
 .links{
@@ -206,7 +204,8 @@ box-shadow:0 10px 22px #123c3220
 .hero-art{
 min-height:340px;
 border-radius:32px;
-background:linear-gradient(120deg,#143f33 0%,#113c2f 50%,#0e342b 100%);position:relative;
+background:linear-gradient(120deg,#143f33 0%,#113c2f 50%,#0e342b 100%);
+position:relative;
 display:grid;
 place-items:center;
 overflow:hidden;
@@ -227,12 +226,30 @@ width:450px;
 height:450px
 }
 
-/* الشعار الكبير في منتصف الواجهة */
-.hero-logo{
-width:150px;
-height:150px;
-object-fit:contain;
+/* الشعار النصي في منتصف الواجهة */
+.hero-wordmark{
+position:relative;
 z-index:1;
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:5px;
+color:#fff;
+text-align:center
+}
+
+.hero-wordmark span{
+font-size:clamp(45px,6vw,65px);
+font-weight:700;
+line-height:1.2
+}
+
+.hero-wordmark small{
+font-size:15px;
+letter-spacing:7px;
+color:#e6d0a2;
+direction:ltr;
+font-weight:500
 }
 
 .floating-card{
@@ -752,7 +769,8 @@ z-index:15
 .hero{padding:45px 0 35px}
 .hero-grid,.about-grid{grid-template-columns:1fr}
 .hero-art{min-height:250px}
-.hero-logo{width:120px;height:120px}
+.hero-wordmark span{font-size:48px}
+.hero-wordmark small{font-size:12px}
 .products{grid-template-columns:repeat(2,1fr);gap:11px}
 .product{padding:15px;min-height:245px}
 .section-head{align-items:start;flex-direction:column}
@@ -796,7 +814,7 @@ section{padding:50px 0}
 
 <div class="nav-actions">
 <button class="icon-btn" onclick="openCart()" aria-label="سلة الطلبات">
-🛒 <span class="count" id="cartCount">0</span>
+🛒 <span class="count" id="cartCount">٠</span>
 </button>
 <a class="btn" href="#packages">استكشف الباقات</a>
 </div>
@@ -833,7 +851,10 @@ section{padding:50px 0}
 <strong>من البداية</strong>
 </div>
 
-<img class="hero-logo" src="logo2.jpeg" alt="شعار ميسور">
+<div class="hero-wordmark">
+<span>مَيسور</span>
+<small>MAYSOOR</small>
+</div>
 
 <div class="floating-card fc2">
 مَيسور
@@ -899,7 +920,7 @@ section{padding:50px 0}
 <article class="step">
 <div class="step-num">٢</div>
 <h3>أرسل استفسارك</h3>
-<p>أضف اختيارك إلى السلة ثم أرسل تفاصيله عبر واتساب.</p>
+<p>أضف اختيارك إلى السلة، ثم تواصل معنا عبر واتساب للاستفسار.</p>
 </article>
 
 <article class="step">
@@ -957,7 +978,7 @@ section{padding:50px 0}
 <details>
 <summary>كيف أرسل طلبًا أو استفسارًا؟</summary>
 <p>
-اختر الباقة وأضفها إلى السلة، ثم اضغط إتمام الطلب عبر واتساب لإرسال الاستفسار.
+اختر الباقة وأضفها إلى السلة، ثم اضغط إتمام الطلب عبر واتساب لفتح رسالة الاستفسار.
 </p>
 </details>
 
@@ -1055,7 +1076,7 @@ section{padding:50px 0}
 <div class="cart-bottom">
 <div class="total">
 <span>إجمالي المبالغ المعروضة</span>
-<span id="cartTotal">0 ر.س</span>
+<span id="cartTotal">٠ ر.س</span>
 </div>
 
 <button class="btn" onclick="openCheckout()">إتمام الطلب عبر واتساب</button>
@@ -1093,20 +1114,23 @@ section{padding:50px 0}
 
 <script>
 
-// رقم واتساب مَيسور
 const WHATSAPP_NUMBER = "966554346823";
 
 const packages = [
-{id:500,amount:500,total:800,icon:"✦",label:"باقة 500"},
-{id:1000,amount:1000,total:1400,icon:"✦",label:"باقة 1,000",popular:true},
-{id:1500,amount:1500,total:2000,icon:"✦",label:"باقة 1,500"},
-{id:2000,amount:2000,total:2600,icon:"✦",label:"باقة 2,000"},
-{id:2500,amount:2500,total:3200,icon:"✦",label:"باقة 2,500"}
+{id:500,amount:500,total:800,icon:"✦",label:"باقة ٥٠٠"},
+{id:1000,amount:1000,total:1400,icon:"✦",label:"باقة ١٬٠٠٠",popular:true},
+{id:1500,amount:1500,total:2000,icon:"✦",label:"باقة ١٬٥٠٠"},
+{id:2000,amount:2000,total:2600,icon:"✦",label:"باقة ٢٬٠٠٠"},
+{id:2500,amount:2500,total:3200,icon:"✦",label:"باقة ٢٬٥٠٠"}
 ];
 
 let cart=JSON.parse(localStorage.getItem("maysoor-cart")||"[]");
 
-const money=n=>new Intl.NumberFormat("ar-SA").format(n)+" ر.س";
+// تنسيق جميع المبالغ بالأرقام العربية
+const money=n=>new Intl.NumberFormat("ar-SA-u-nu-arab").format(n)+" ر.س";
+
+// تنسيق الأرقام العادية بالأرقام العربية
+const arabicNumber=n=>new Intl.NumberFormat("ar-SA-u-nu-arab").format(n);
 
 function renderProducts(){
 
@@ -1179,7 +1203,7 @@ function renderCart(){
 
 const count=cart.reduce((s,x)=>s+x.qty,0);
 
-document.getElementById("cartCount").textContent=count;
+document.getElementById("cartCount").textContent=arabicNumber(count);
 
 const el=document.getElementById("cartItems");
 
@@ -1209,7 +1233,7 @@ return `
 
 <button onclick="changeQty(${p.id},-1)">−</button>
 
-<span>${x.qty}</span>
+<span>${arabicNumber(x.qty)}</span>
 
 <button onclick="changeQty(${p.id},1)">+</button>
 
@@ -1311,7 +1335,7 @@ setTimeout(()=>t.classList.remove("show"),2400);
 
 }
 
-document.getElementById("year").textContent=new Date().getFullYear();
+document.getElementById("year").textContent=arabicNumber(new Date().getFullYear());
 
 renderProducts();
 renderCart();
